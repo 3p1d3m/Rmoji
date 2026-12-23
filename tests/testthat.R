@@ -150,3 +150,7 @@ test_that("emoji_dict names are unique and the dataset matches the master list",
   utils::data("emoji_dict", package = "Rmoji", envir = env)
   expect_equal(env$emoji_dict, master)
 })
+
+test_that("poop emoji is available", {
+  expect_equal(git_emoji("poop")[[1]], "\U1F4A9")
+})

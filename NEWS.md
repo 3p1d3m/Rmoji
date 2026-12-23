@@ -2,6 +2,7 @@
 
 - Corrected 69 inaccurate flag emojis and removed a conflicting `Antarctica` entry (#1).
 - Added flags for Andorra, Antigua and Barbuda, the Faroe Islands, Martinique and the US Minor Outlying Islands, plus `uk` as a short name for the United Kingdom.
+- Added the `poop` emoji (#2).
 - `git_emoji()` is now case-insensitive, so `git_emoji("Ghana")` works.
 - The `emoji_dict` dataset now contains the full emoji list instead of an old 42-emoji subset.
 - Removed duplicate names from `emoji_dict`.

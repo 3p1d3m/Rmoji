@@ -485,6 +485,7 @@ Angry_Face = "\U0001F620",
 Face_With_Symbols_On_Mouth = "\U0001F92C",
 Smiling_Face_With_Horns = "\U0001F608",
 Angry_Face_With_Horns = "\U0001F47F",
+Poop = "\U0001F4A9",
 Skull = "\U0001F480",
 Skull_And_Crossbones = "\U00002620",
 
