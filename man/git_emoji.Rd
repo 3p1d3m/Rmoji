@@ -7,7 +7,7 @@
 git_emoji(name)
 }
 \arguments{
-\item{name}{A character vector of emoji names (e.g., \code{"fire"}, \code{"heart"}, or country names).}
+\item{name}{A character vector of emoji names (e.g., \code{"fire"}, \code{"heart"}, or country names). Case-insensitive.}
 }
 \value{
 A named character vector of emojis.
@@ -18,5 +18,5 @@ Get emoji(s) for Git commit messages by name.
 \examples{
 git_emoji("fire")
 git_emoji(c("fire", "heart"))
-try(git_emoji(c("Ethiopia", "UK", "Kenya")))
+git_emoji(c("Ethiopia", "UK", "Kenya"))
 }

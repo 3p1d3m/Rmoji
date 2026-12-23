@@ -124,3 +124,29 @@ test_that("git_emoji returns accurate flag emojis", {
     )
   }
 })
+
+test_that("git_emoji is case-insensitive", {
+  expect_equal(git_emoji("Ghana"), git_emoji("ghana"))
+  expect_equal(names(git_emoji(c("Ethiopia", "UK", "Kenya"))), c("ethiopia", "uk", "kenya"))
+  expect_error(git_emoji(c("Ghana", "Nowhere")), "Nowhere")
+})
+
+test_that("previously missing flags are available", {
+  expect_equal(git_emoji("andorra")[[1]], "\U1F1E6\U1F1E9")
+  expect_equal(git_emoji("antigua and barbuda")[[1]], "\U1F1E6\U1F1EC")
+  expect_equal(git_emoji("faroe islands")[[1]], "\U1F1EB\U1F1F4")
+  expect_equal(git_emoji("martinique")[[1]], "\U1F1F2\U1F1F6")
+  expect_equal(git_emoji("united states minor outlying islands")[[1]], "\U1F1FA\U1F1F2")
+  expect_equal(git_emoji("uk")[[1]], git_emoji("united kingdom")[[1]])
+})
+
+test_that("emoji_dict names are unique and the dataset matches the master list", {
+  master <- utils::getFromNamespace("emoji_dict", "Rmoji")
+  expect_equal(anyDuplicated(names(master)), 0L)
+
+  # If this fails, rebuild the dataset from the package root:
+  # source("R/emoji_masterlist.R"); save(emoji_dict, file = "data/emoji_dict.rda", version = 2, compress = "bzip2")
+  env <- new.env()
+  utils::data("emoji_dict", package = "Rmoji", envir = env)
+  expect_equal(env$emoji_dict, master)
+})
