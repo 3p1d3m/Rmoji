@@ -20,7 +20,7 @@ insert_emoji_addin <- function(test_input = NULL) {
 
   emoji_name <- tolower(emoji_name)
 
-  if (!is.null(emoji_name) && emoji_name %in% names(emoji_dict)) {
+  if (length(emoji_name) == 1 && emoji_name %in% names(emoji_dict)) {
     emoji <- emoji_dict[[emoji_name]]
     if (is.null(test_input)) {
       rstudioapi::insertText(text = emoji)
