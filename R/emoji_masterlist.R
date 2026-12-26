@@ -1,6 +1,7 @@
 #' Emoji Master List
 #'
-#' A list of emoji Unicode values with human-friendly names.
+#' All emojis in the package with their names. Some countries are listed under
+#' more than one name, such as "south korea" and "southkorea".
 #'
 #' @docType data
 #' @keywords emoji
@@ -106,7 +107,6 @@ emoji_dict <- list(
   keyboard = "\U00002328",
   announcement = "\U0001F4E2",
   globe = "\U0001F30D",
-  sparkling_heart <- "\U0001F496",
   bug = "\U0001F41B",
   goat = "\U1F410",
 
@@ -914,3 +914,59 @@ Mayotte = "\U1F1FE\U1F1F9",
 
 names(emoji_dict) <- tolower(names(emoji_dict))
 
+# Correctly spelled, official and common country names. Each one points to an
+# entry above, so the original names keep working.
+
+emoji_dict <- local({
+  aliases <- c(
+    # names that were missing a space
+    `canary islands` = "canaryislands",
+    `costa rica` = "costarica",
+    `diego garcia` = "diegogarcia",
+    `dr congo` = "drcongo",
+    `el salvador` = "elsalvador",
+    `isle of man` = "isleofman",
+    `north korea` = "northkorea",
+    `pitcairn islands` = "pitcairnislands",
+    `puerto rico` = "puertorico",
+    `saint helena` = "sainthelena",
+    `saint kitts and nevis` = "saintkitts and nevis",
+    `san marino` = "sanmarino",
+    `sao tome and principe` = "saotome and principe",
+    `solomon islands` = "solomonislands",
+    `south korea` = "southkorea",
+    `sri lanka` = "srilanka",
+    `timor leste` = "timorleste",
+    `tristan da cunha` = "tristanda cunha",
+    `vatican city` = "vaticancity",
+    # current official or full names
+    `bosnia and herzegovina` = "bosnia herzegovina",
+    `brunei darussalam` = "brunei",
+    `cabo verde` = "cape verde",
+    `cocos (keeling) islands` = "cocos keeling islands",
+    `cote d'ivoire` = "ivory coast",
+    czechia = "czech republic",
+    `democratic republic of the congo` = "drcongo",
+    eswatini = "swaziland",
+    `french southern territories` = "french southern and antarctic lands",
+    `guinea-bissau` = "guinea bissau",
+    `heard island and mcdonald islands` = "heard and mcdonald islands",
+    `holy see` = "vaticancity",
+    micronesia = "federated states of micronesia",
+    pitcairn = "pitcairnislands",
+    `republic of the congo` = "congo",
+    `russian federation` = "russia",
+    `south georgia and the south sandwich islands` = "south georgia and south sandwich islands",
+    `svalbard and jan mayen` = "svalbard",
+    `timor-leste` = "timorleste",
+    turkiye = "turkey",
+    `turks and caicos islands` = "turks and caicos",
+    # common short forms
+    uae = "united arab emirates",
+    usa = "united states"
+  )
+  stopifnot(aliases %in% names(emoji_dict), !names(aliases) %in% names(emoji_dict))
+  added <- emoji_dict[aliases]
+  names(added) <- names(aliases)
+  c(emoji_dict, added)
+})
