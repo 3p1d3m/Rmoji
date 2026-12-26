@@ -161,3 +161,12 @@ test_that("insert_emoji_addin returns NULL when the prompt is canceled", {
   expect_message(result <- insert_emoji_addin(), "no emoji selected")
   expect_null(result)
 })
+
+test_that("every RStudio addin can be called without arguments", {
+  addins <- read.dcf(system.file("rstudio", "addins.dcf", package = "Rmoji"))
+  for (binding in addins[, "Binding"]) {
+    args <- formals(utils::getFromNamespace(binding, "Rmoji"))
+    required <- vapply(args, function(a) identical(a, quote(expr = )), logical(1))
+    expect_false(any(required), label = paste(binding, "has a required argument"))
+  }
+})

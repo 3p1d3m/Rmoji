@@ -12,5 +12,5 @@ Keyboard Shortcut: Shift+E
 
 Name: Insert Emoji by Name
 Description: Insert an emoji into the R script using its name.
-Binding: insert_emoji
+Binding: insert_emoji_addin
 Interactive: true

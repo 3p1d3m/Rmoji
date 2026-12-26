@@ -6,6 +6,7 @@
 - `git_emoji()` is now case-insensitive, so `git_emoji("Ghana")` works.
 - The `emoji_dict` dataset now contains the full emoji list instead of an old 42-emoji subset.
 - Removed duplicate names from `emoji_dict`.
+- The RStudio addin "Insert Emoji by Name" now prompts for the name instead of failing.
 
 # Rmoji 0.1.0
 
