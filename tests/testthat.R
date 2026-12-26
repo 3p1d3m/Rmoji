@@ -154,3 +154,10 @@ test_that("emoji_dict names are unique and the dataset matches the master list",
 test_that("poop emoji is available", {
   expect_equal(git_emoji("poop")[[1]], "\U1F4A9")
 })
+
+test_that("insert_emoji_addin returns NULL when the prompt is canceled", {
+  mockery::stub(insert_emoji_addin, "rstudioapi::isAvailable", TRUE)
+  mockery::stub(insert_emoji_addin, "rstudioapi::showPrompt", NULL)
+  expect_message(result <- insert_emoji_addin(), "no emoji selected")
+  expect_null(result)
+})
