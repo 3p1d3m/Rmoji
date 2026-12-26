@@ -33,16 +33,6 @@ test_that("insert_emoji throws error when no default provided", {
   expect_error(insert_emoji("nonexistent"))
 })
 
-test_that("insert_emoji_addin returns correct emoji for valid input", {
-  expect_equal(insert_emoji_addin("smile"), "😄")
-  expect_equal(insert_emoji_addin("heart"), "❤️")
-})
-
-test_that("insert_emoji_addin returns NULL for invalid input", {
-  expect_null(insert_emoji_addin("not_a_real_emoji"))
-  expect_null(insert_emoji_addin(""))
-})
-
 test_that("git_emoji returns accurate flag emojis", {
   expected_flags <- c(
     `burkina faso` = "\U1F1E7\U1F1EB",
@@ -143,6 +133,7 @@ test_that("previously missing flags are available", {
 test_that("emoji_dict names are unique and the dataset matches the master list", {
   master <- utils::getFromNamespace("emoji_dict", "Rmoji")
   expect_equal(anyDuplicated(names(master)), 0L)
+  expect_true(all(nzchar(names(master))))
 
   # If this fails, rebuild the dataset from the package root:
   # source("R/emoji_masterlist.R"); save(emoji_dict, file = "data/emoji_dict.rda", version = 2, compress = "bzip2")
@@ -155,18 +146,197 @@ test_that("poop emoji is available", {
   expect_equal(git_emoji("poop")[[1]], "\U1F4A9")
 })
 
-test_that("insert_emoji_addin returns NULL when the prompt is canceled", {
-  mockery::stub(insert_emoji_addin, "rstudioapi::isAvailable", TRUE)
-  mockery::stub(insert_emoji_addin, "rstudioapi::showPrompt", NULL)
-  expect_message(result <- insert_emoji_addin(), "no emoji selected")
-  expect_null(result)
-})
-
 test_that("every RStudio addin can be called without arguments", {
   addins <- read.dcf(system.file("rstudio", "addins.dcf", package = "Rmoji"))
+  expect_equal(unname(addins[, "Name"]), "Insert Emoji")
+  # RStudio shows only one addin per function
+  expect_equal(anyDuplicated(addins[, "Binding"]), 0L)
   for (binding in addins[, "Binding"]) {
     args <- formals(utils::getFromNamespace(binding, "Rmoji"))
     required <- vapply(args, function(a) identical(a, quote(expr = )), logical(1))
     expect_false(any(required), label = paste(binding, "has a required argument"))
   }
+})
+
+# Flag emoji for a two-letter country code
+flag <- function(code) intToUtf8(utf8ToInt(code) - utf8ToInt("A") + 0x1F1E6)
+
+test_that("country names with correct spelling give the right flag", {
+  codes <- c(
+    `canary islands` = "IC",
+    `costa rica` = "CR",
+    `diego garcia` = "DG",
+    `dr congo` = "CD",
+    `el salvador` = "SV",
+    `isle of man` = "IM",
+    `north korea` = "KP",
+    `pitcairn islands` = "PN",
+    `puerto rico` = "PR",
+    `saint helena` = "SH",
+    `saint kitts and nevis` = "KN",
+    `san marino` = "SM",
+    `sao tome and principe` = "ST",
+    `solomon islands` = "SB",
+    `south korea` = "KR",
+    `sri lanka` = "LK",
+    `timor leste` = "TL",
+    `tristan da cunha` = "TA",
+    `vatican city` = "VA",
+    `bosnia and herzegovina` = "BA",
+    `brunei darussalam` = "BN",
+    `cabo verde` = "CV",
+    `cocos (keeling) islands` = "CC",
+    `cote d'ivoire` = "CI",
+    `czechia` = "CZ",
+    `democratic republic of the congo` = "CD",
+    `eswatini` = "SZ",
+    `french southern territories` = "TF",
+    `guinea-bissau` = "GW",
+    `heard island and mcdonald islands` = "HM",
+    `holy see` = "VA",
+    `micronesia` = "FM",
+    `pitcairn` = "PN",
+    `republic of the congo` = "CG",
+    `russian federation` = "RU",
+    `south georgia and the south sandwich islands` = "GS",
+    `svalbard and jan mayen` = "SJ",
+    `timor-leste` = "TL",
+    `turkiye` = "TR",
+    `turks and caicos islands` = "TC",
+    `uae` = "AE",
+    `usa` = "US"
+  )
+  for (country in names(codes)) {
+    expect_identical(git_emoji(country)[[1]], flag(codes[[country]]), label = country)
+  }
+  expect_identical(git_emoji("South Korea")[[1]], flag("KR"))
+  expect_identical(inline_emoji("Sri Lanka"), flag("LK"))
+})
+
+test_that("the original spellings of country names still work", {
+  old <- c(
+    "canaryislands",
+    "costarica",
+    "diegogarcia",
+    "drcongo",
+    "elsalvador",
+    "isleofman",
+    "northkorea",
+    "pitcairnislands",
+    "puertorico",
+    "sainthelena",
+    "saintkitts and nevis",
+    "sanmarino",
+    "saotome and principe",
+    "solomonislands",
+    "southkorea",
+    "srilanka",
+    "timorleste",
+    "tristanda cunha",
+    "vaticancity",
+    "swaziland",
+    "turkey"
+  )
+  expect_true(all(old %in% names(git_emoji(old))))
+})
+
+test_that("the drop-down offers every emoji", {
+  choices <- utils::getFromNamespace("emoji_choices", "Rmoji")()
+  dict <- utils::getFromNamespace("emoji_dict", "Rmoji")
+  plain <- function(x) unique(gsub("\uFE0F", "", unlist(x), fixed = TRUE))
+  expect_setequal(plain(dict[choices]), plain(dict))
+  expect_true("\U1F4A9 poop" %in% names(choices))
+  # one spelling per name
+  expect_true("south korea" %in% choices)
+  expect_false("southkorea" %in% choices)
+  # different emojis with similar names are both listed
+  expect_true(all(c("checkmark", "check_mark") %in% choices))
+})
+
+test_that("the drop-down inserts the chosen emoji", {
+  server <- utils::getFromNamespace("emoji_picker_server", "Rmoji")
+  inserted <- NULL
+  mockery::stub(server, "shinyjs::runjs", NULL)
+  mockery::stub(server, "rstudioapi::insertText", function(text) inserted <<- c(inserted, text))
+  shiny::testServer(server, {
+    session$setInputs(emoji_select = "", insert_button = 1)
+    expect_null(inserted)
+    session$setInputs(emoji_select = "south korea")
+    expect_equal(output$emoji_preview, flag("KR"))
+    session$setInputs(insert_button = 2)
+    expect_equal(inserted, flag("KR"))
+  })
+})
+
+test_that("mistyped names give suggestions", {
+  expect_error(git_emoji("Kenia"), "did you mean \"kenya\"", fixed = TRUE)
+  expect_error(git_emoji(c("fire", "Etiopia")), "\"ethiopia\"", fixed = TRUE)
+  expect_error(insert_emoji("piza"), "\"pizza\"", fixed = TRUE)
+  expect_error(git_emoji("korea"), "\"north korea\", \"south korea\"")
+  expect_error(git_emoji("hart"), "did you mean \"heart\"", fixed = TRUE)
+  expect_error(git_emoji("smlie"), "\"smile\"", fixed = TRUE)
+  expect_error(git_emoji("qqqqqqqq"), "not found: qqqqqqqq$")
+  expect_error(git_emoji(""), "not found")
+  expect_error(git_emoji(NA_character_), "not found")
+})
+
+test_that("inline_emoji returns plain text for inline code", {
+  expect_identical(inline_emoji("poop"), "\U1F4A9")
+  expect_identical(inline_emoji("Poop"), "\U1F4A9")
+  expect_identical(inline_emoji(c("poop", "South Korea")), c("\U1F4A9", flag("KR")))
+  expect_error(inline_emoji("poope"), "did you mean \"poop\"", fixed = TRUE)
+})
+
+test_that("emoji names can be written without quotes", {
+  expect_identical(inline_emoji(poop), "\U1F4A9")
+  expect_identical(inline_emoji(Poop), "\U1F4A9")
+  expect_identical(inline_emoji(cat), "\U1F431")
+  expect_identical(inline_emoji(rock), "\U1FAA8")
+  expect_error(inline_emoji(Poope), "did you mean \"poop\"", fixed = TRUE)
+  mine <- "poop"
+  expect_identical(inline_emoji(mine), "\U1F4A9")
+  wrapper <- function(x) inline_emoji(x)
+  expect_identical(wrapper("poop"), "\U1F4A9")
+  expect_error(inline_emoji(), "missing")
+})
+
+test_that("insert_emoji returns the emoji while a document is rendered", {
+  old <- options(knitr.in.progress = TRUE)
+  on.exit(options(old))
+  mockery::stub(insert_emoji, "rstudioapi::insertText", function(text) stop("no editor"))
+  expect_identical(withVisible(insert_emoji(Poop)), list(value = "\U1F4A9", visible = TRUE))
+  expect_identical(insert_emoji("zzzzzz", default = "?"), "?")
+})
+
+test_that("the flag font for the drop-down is installed", {
+  expect_true(file.exists(system.file("fonts", "TwemojiCountryFlags.woff2", package = "Rmoji")))
+  ui <- utils::getFromNamespace("emoji_picker_ui", "Rmoji")()
+  expect_match(as.character(ui), "Rmoji Flags", fixed = TRUE)
+})
+
+test_that("every function is documented", {
+  topics <- readRDS(system.file("help", "aliases.rds", package = "Rmoji"))
+  expect_setequal(setdiff(c(getNamespaceExports("Rmoji"), "emoji_dict"), names(topics)), character(0))
+})
+
+test_that("deprecated functions still work and point to the new ones", {
+  mockery::stub(insert_emoji_addin, "shiny_emoji", "\U1F4A9")
+  mockery::stub(emoji_shortcut, "shiny_emoji", "\U1F4A9")
+  expect_warning(a <- insert_emoji_addin(), "shiny_emoji")
+  expect_warning(b <- emoji_shortcut(), "shiny_emoji")
+  expect_warning(d <- insert_emoji_addin("smile"), "inline_emoji")
+  expect_equal(c(a, b, d), c("\U1F4A9", "\U1F4A9", "\U1F604"))
+})
+
+test_that("shiny_emoji explains itself outside RStudio", {
+  mockery::stub(shiny_emoji, "rstudioapi::isAvailable", FALSE)
+  expect_error(shiny_emoji(), "requires RStudio")
+})
+
+test_that("insert_emoji without a name opens the drop-down", {
+  mockery::stub(insert_emoji, "shiny_emoji", "\U1F525")
+  expect_identical(withVisible(insert_emoji()), list(value = "\U1F525", visible = FALSE))
+  old <- options(knitr.in.progress = TRUE)
+  on.exit(options(old))
+  expect_error(insert_emoji(), "needs an emoji name")
 })
