@@ -1,0 +1,12 @@
+inst/fonts/TwemojiCountryFlags.woff2
+
+  A subset of the "Twemoji Mozilla" font that contains only flags, used to show
+  flags in the emoji drop-down on systems without flag emojis, such as Windows.
+
+  Flag graphics: Twemoji, copyright Twitter, Inc and other contributors,
+    licensed under CC-BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+  Font build: Twemoji Mozilla (https://github.com/mozilla/twemoji-colr),
+    copyright Mozilla Foundation, licensed under the Apache License 2.0.
+  Subset: country-flag-emoji-polyfill 0.1.10
+    (https://github.com/talkjs/country-flag-emoji-polyfill),
+    copyright TalkJS, licensed under the MIT License.

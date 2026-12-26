@@ -3,6 +3,7 @@
 export(emoji_list)
 export(emoji_shortcut)
 export(git_emoji)
+export(inline_emoji)
 export(insert_emoji)
 export(insert_emoji_addin)
 export(shiny_emoji)

@@ -1,16 +1,4 @@
-Name: Insert Emoji Addin
-Description: Opens popup to insert emoji
-Binding: insert_emoji_addin
-Interactive: true
-
-Name: Shiny Emoji
-Description: Opens popup to insert emoji
+Name: Insert Emoji
+Description: Search for an emoji and insert it at the cursor.
 Binding: shiny_emoji
-Interactive: true
-Keyboard Shortcut: Shift+E
-
-
-Name: Insert Emoji by Name
-Description: Insert an emoji into the R script using its name.
-Binding: insert_emoji_addin
 Interactive: true

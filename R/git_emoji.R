@@ -1,10 +1,10 @@
-#' Emoji for Git Commit message with emoji
+#' Get emojis for Git commit messages
 #'
 #' Get emoji(s) for Git commit messages by name.
 #'
 #' @param name A character vector of emoji names (e.g., \code{"fire"}, \code{"heart"}, or country names). Case-insensitive.
 #'
-#' @return A named character vector of emojis.
+#' @return A named list of emojis. If a name is not found, the error suggests similar names.
 #' @export
 #'
 #' @examples
@@ -16,7 +16,7 @@ git_emoji <- function(name) {
   missing <- name[!key %in% names(emoji_dict)]
 
   if (length(missing) > 0) {
-    stop("Emoji name(s) not found: ", paste(missing, collapse = ", "))
+    stop(not_found_message(missing))
   }
 
   return(emoji_dict[key])

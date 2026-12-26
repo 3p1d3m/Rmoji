@@ -1,13 +1,24 @@
 Package: Rmoji
 Type: Package
 Title: Interactively Insert Emojis in 'R' Documents
-Version: 0.1.0
-Authors@R: person(
-    given = "Berhe Etsay",
-    family = "Tesfay",
-    role = c("aut", "cre"),
-    email = "berhe.etsay@gmail.com",
-    comment = c(ORCID = "0000-0002-4625-1265"))
+Version: 0.2.0
+Authors@R: c(
+    person(
+      given = "Berhe Etsay",
+      family = "Tesfay",
+      role = c("aut", "cre"),
+      email = "berhe.etsay@gmail.com",
+      comment = c(ORCID = "0000-0002-4625-1265")),
+    person("Twitter, Inc and other contributors",
+      role = "cph",
+      comment = "Twemoji flag graphics in inst/fonts"),
+    person("Mozilla Foundation",
+      role = "cph",
+      comment = "Twemoji Mozilla font in inst/fonts"),
+    person("TalkJS",
+      role = "cph",
+      comment = "Flag subset of the font in inst/fonts"))
+Copyright: file inst/COPYRIGHTS
 Maintainer: Berhe Etsay Tesfay <berhe.etsay@gmail.com>
 Description: Provides an intuitive and user-friendly interface for working with emojis in 'R'. It allows users to search, insert, and manage emojis by keyword, category, or through an interactive 'shiny'-based drop-down. The package enables integration of emojis into 'R' scripts, 'R Markdown', 'Quarto', 'shiny' apps, and 'ggplot2' plots. Also includes built-in mappings for commit messages, useful for version control. It builds on established emoji libraries and Unicode standards, adding expressiveness and visual cues to documentation, user interfaces, and reports. For more details see 'Emojipedia' (2024) <https://emojipedia.org> and GitHub Emoji Cheat Sheet <https://github.com/ikatyang/emoji-cheat-sheet/tree/master>.
 License: MIT + file LICENSE
@@ -19,7 +30,8 @@ Depends:
 Imports:
     rstudioapi,
     shiny,
-    shinyjs
+    shinyjs,
+    utils
 Suggests:
     knitr,
     rmarkdown,
