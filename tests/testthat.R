@@ -146,6 +146,16 @@ test_that("poop emoji is available", {
   expect_equal(git_emoji("poop")[[1]], "\U1F4A9")
 })
 
+test_that("symbols that default to text style ask for emoji style", {
+  # U+FE0F makes the sequence fully-qualified in Unicode's emoji-test.txt
+  expect_identical(inline_emoji("warning"), "\u26A0\uFE0F")
+  expect_identical(inline_emoji("sun"), "\u2600\uFE0F")
+  expect_identical(inline_emoji("airplane"), "\U0001F6E9\uFE0F")
+  expect_identical(inline_emoji("red_heart"), inline_emoji("red heart"))
+  # emoji style by default
+  expect_identical(inline_emoji("fire"), "\U0001F525")
+})
+
 test_that("every RStudio addin can be called without arguments", {
   addins <- read.dcf(system.file("rstudio", "addins.dcf", package = "Rmoji"))
   expect_equal(unname(addins[, "Name"]), "Insert Emoji")

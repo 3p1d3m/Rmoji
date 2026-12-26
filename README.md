@@ -53,8 +53,8 @@ emoji_list() # show all emojis
 
 check           ✅
 cross           ❌
-warning         ⚠
-info            ℹ
+warning         ⚠️
+info            ℹ️
 question        ❓
 stop            🛑
 ...
