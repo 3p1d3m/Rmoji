@@ -1,0 +1,207 @@
+---
+title: "{Rmoji} R package"
+Type: "Package"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{{Rmoji} R package}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+```
+
+# Introduction
+
+The `{Rmoji}` package provides functions and tools for inserting emojis into your R scripts, R Markdown, and Quarto documents, including using easy keyboard shortcut. The Shortcut and addin options makes it easy for users and use emojies like a direct keyboard entity. This vignette demonstrates how to use the package. The Rmoji package also provided a function to insert to git commit messages.
+
+## Installing the Package
+
+You can install the package from CRAN or from GitHub:
+
+```{r install-from-github, eval = FALSE }
+
+# Install from CRAN
+
+## Using the base R
+# install.packages("Rmoji")
+
+## using the {pacman} package
+# pacman::p_load(Rmoji)
+
+# Install from GitHub
+
+# install.packages("devtools")
+
+ devtools::install_github("3p1d3m/Rmoji")
+
+# load the package
+
+library(Rmoji)
+
+```
+
+
+## Features
+
+| Function | What it does |
+|----------------------------|--------------------------------------------|
+| `inline_emoji("fire")` | Returns an emoji as text, for inline R code, plot titles, `paste()` and shiny apps |
+| `insert_emoji("fire")` | Inserts an emoji at the cursor. Without a name, `insert_emoji()` opens the drop-down |
+| `shiny_emoji()` | Opens a searchable drop-down and inserts your choice at the cursor |
+| `git_emoji("bug")` | Gets one or more emojis for Git commit messages |
+| `emoji_list()` | Prints all emoji names with their emojis |
+
+The dataset `emoji_dict` holds all names and emojis. The RStudio Addins menu has one entry, `Insert Emoji`, which opens the drop-down.
+
+Names are not case-sensitive. If you mistype one, the error suggests similar names.
+
+## Example Usage
+
+### Listing emojies
+
+🔸 The `{Rmoji}` package use a list of selected Emojies for the moment and they can be accessed through the `emoji_list()` function. this will print the available emojies and the images in the console.
+
+```{r r emoji-preview, echo = TRUE}
+
+data("emoji_dict", package = "Rmoji")
+
+# Print first 10 emoji names
+emoji_names <- head(names(emoji_dict), 10)
+
+```
+
+
+
+### Insert emojies on cursor
+
+🔸 to insert an emoji at the cursor, use the `insert_emoji()` function with the name of the emoji from the emoji list. If you do not know the name, run `insert_emoji()` without one to search in a drop-down, with suggestions while you type.
+
+```{r emoji-insert-examples, eval=FALSE}
+
+# Insert the smile emoji 
+smile <- insert_emoji("smile")
+
+# returns smile = 😄
+
+# Insert the start emoji
+start <- insert_emoji("star")
+
+# returns star = ⭐
+
+```
+
+### Inline R code
+
+🔸 Use `inline_emoji()` in the middle of a sentence in R Markdown or Quarto. For example, `` `r knitr::inline_expr('Rmoji::inline_emoji("fire")')` `` gives `r Rmoji::inline_emoji("fire")`.
+
+A single name can also be written without quotes, and capital letters do not matter. Names with spaces need quotes. If a name is mistyped, the error suggests similar names.
+
+Windows has no pictures for country flags, so RStudio, Word, Chrome and Edge show letters there, such as KR for South Korea. The flag itself is correct and shows on other systems. The drop-down shows real flags everywhere.
+
+In Quarto, inline R code only runs if the document has an R code chunk or `engine: knitr` in its header.
+
+```{r inline-emoji}
+Rmoji::inline_emoji(c("poop", "South Korea"))
+```
+
+### Insert emojis using addin popup
+
+🔸 The `shiny_emoji()` function opens a searchable drop-down. It is also available as an RStudio addin. Matching emojis are suggested while you type, and the one you choose is inserted at the current cursor position in the active editor.
+
+🧠To use this addin:
+
+  ✅ Navigate to the Addins menu in RStudio.
+
+  ✅ Select `Insert Emoji`
+
+  ✅ Start typing an emoji name (e.g., "smile") and press Enter to pick a suggestion.
+
+  ✅ Press Enter again to insert the emoji into your active script or document.
+
+### Inserting emoji through keyboard shortcut
+
+🔸 To open the drop-down with a keyboard shortcut, go to `Tools` > `Modify Keyboard Shortcuts` in RStudio, search for `Insert Emoji` and press the keys you want, for example `Cmd + E` or `Ctrl + Shift + E`.
+
+### Using Emojis in Git Commit Messages
+
+🔸 Using emojis in your Git commit messages is a fun way to make your Git history more expressive and easy to understand. It can help indicate the purpose of each commit more clearly—whether it’s fixing a bug, adding a new feature, or just updating documentation. You can access a wide range of emojis from the `git_emoji()` function to customize your messages.
+
+#### Step 1: Selecting an Emoji for the Commit
+
+First, you’ll need to call the `git_emoji()` function and pass the emoji name you'd like to use in your commit message.
+
+For example, let's say you want to use a "bug" emoji to indicate a bug fixed for your code:
+
+```{r get-bug-emoji, eval = FALSE}
+
+# Get the bug 
+
+bug_emoji <- git_emoji("bug")
+
+# Returns:🐛
+
+bug_emoji
+
+```
+
+This will return the Unicode for the bug emoji (🐛), which you can include in your Git commit message.
+
+#### Step 2: Adding the Emoji to Your Commit Message
+
+🔸 Now, you can include the emoji in your Git commit message. Here’s an example of how to make a commit in Git, using the system() function to execute Git commands directly from R console:
+
+``` r
+
+# check the status of documenst in directory and git
+system("git status") # to check the git status 
+
+# add the files to be added to commit
+system("git add {file}")  # Replace with your file name
+
+# optional to add all files pedning commit 
+system("git add -A") # To add all changes at once, less recommended
+
+# create the bug for commiting 
+bug_emoji <- git_emoji("bug") # the emoji you want in the message
+
+# create the commit message 
+commit_message <- paste("Fixed the issue with user authentication", bug_emoji)
+
+# commit the change 
+system(paste("git commit -m", shQuote(commit_message)))
+
+```
+
+#### Step 3: Pushing the Commit to GitHub (Optional)
+
+If you want to push the commit to your GitHub repository, you can do so by executing the following command from R:
+
+``` r
+
+# Push the commit to the remote repository
+system("git push origin main")  # Replace "main" with your branch if different
+
+```
+
+If you wanted to push them all together as well:
+
+``` r
+
+system("git add {R/..} && git commit -m 'update' && git push") # replace the path with yours 
+
+```
+
+#### Citation:
+
+To cite the {Rmoji} package in publications, use: Tesfay, BE. (2025). {Rmoji}: A package for inserting emojis in RStudio. R package version 0.2.0. Available at: <https://github.com/3p1d3m/Rmoji>
+
+🥲 can I be cited though❓ I 'm an emoji 😄😸
+
+
+
+

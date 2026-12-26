@@ -2,7 +2,7 @@
 % Please edit documentation in R/git_emoji.R
 \name{git_emoji}
 \alias{git_emoji}
-\title{Emoji for Git Commit message with emoji}
+\title{Get emojis for Git commit messages}
 \usage{
 git_emoji(name)
 }
@@ -10,7 +10,7 @@ git_emoji(name)
 \item{name}{A character vector of emoji names (e.g., \code{"fire"}, \code{"heart"}, or country names). Case-insensitive.}
 }
 \value{
-A named character vector of emojis.
+A named list of emojis. If a name is not found, the error suggests similar names.
 }
 \description{
 Get emoji(s) for Git commit messages by name.

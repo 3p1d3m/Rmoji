@@ -2,15 +2,15 @@
 % Please edit documentation in R/Emoji_list.R
 \name{emoji_list}
 \alias{emoji_list}
-\title{Print list of All Available Emoji names and actual emojis in the console}
+\title{Print all available emojis}
 \usage{
 emoji_list()
 }
 \value{
-prints the name of the emoji and the emoji image in the console
+No return value, called to print the list.
 }
 \description{
-Prints all emoji names with their corresponding emoji symbols from the master list.
+Prints every emoji name with its emoji in the console.
 }
 \examples{
 emoji_list()

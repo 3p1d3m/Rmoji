@@ -11,7 +11,8 @@ A named list of emoji names and corresponding Unicode symbols.
 data(emoji_dict)
 }
 \description{
-A list of emoji Unicode values with human-friendly names.
+All emojis in the package with their names. Some countries are listed under
+more than one name, such as "south korea" and "southkorea".
 }
 \examples{
 data(emoji_dict)

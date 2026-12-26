@@ -2,24 +2,33 @@
 % Please edit documentation in R/insert_emoji.R
 \name{insert_emoji}
 \alias{insert_emoji}
-\title{Insert Emoji into R Script using a function}
+\title{Insert an emoji at the cursor}
 \usage{
 insert_emoji(name, default = NULL)
 }
 \arguments{
-\item{name}{The name of the emoji (case-insensitive).}
+\item{name}{The name of the emoji (case-insensitive). It can also be written
+without quotes, such as \code{insert_emoji(smile)}. Leave it out to search
+in the drop-down.}
 
 \item{default}{A default emoji to use if the name is not found.}
 }
 \value{
-The emoji used (invisibly).
+The emoji used, invisibly unless a document is being rendered.
 }
 \description{
-Inserts an emoji by name from the emoji_dict through writing the function in the cursor position of the Rstudio Document.
+Inserts an emoji by name at the cursor position of the RStudio document.
+Without a name, it opens the searchable drop-down from
+\code{\link{shiny_emoji}}, which suggests emojis while you type.
+}
+\details{
+In inline R code or a code chunk of an R Markdown or Quarto document, it
+returns the emoji when the document is rendered, like \code{\link{inline_emoji}}.
 }
 \examples{
 if (interactive()) {
   insert_emoji("smile")
+  insert_emoji() # search in the drop-down
   insert_emoji("notarealemoji", default = "?")
 }
 }

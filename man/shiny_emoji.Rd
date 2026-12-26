@@ -2,21 +2,25 @@
 % Please edit documentation in R/Shiny_emoji.R
 \name{shiny_emoji}
 \alias{shiny_emoji}
-\title{Shiny app with drop-down option, it runs from addins and using shortcut.}
+\title{Searchable emoji drop-down for RStudio}
 \usage{
 shiny_emoji()
 }
 \value{
-Inserts the selected emoji at the cursor position in the active R script or R Markdown document.
+The inserted emoji, invisibly, or \code{NULL} if nothing was chosen.
 }
 \description{
-This RStudio addin allows users to easily insert emojis by name into their R scripts, R Markdown, or Quarto documents.
-A Shiny-based GUI with a searchable dropdown will appear, allowing the user to select an emoji.
-Once an emoji is selected, it will be inserted at the cursor's position in the active editor.
+Opens a small window with a searchable drop-down of all emojis. Matching
+emojis are suggested while you type. The one you choose is inserted at the
+cursor position in the active R script, R Markdown or Quarto document.
+}
+\details{
+Run it with \code{shiny_emoji()} or choose "Insert Emoji" from the RStudio
+Addins menu. To use a keyboard shortcut, go to Tools, Modify Keyboard
+Shortcuts in RStudio and assign one to "Insert Emoji".
 }
 \examples{
 if (interactive()) {
   shiny_emoji()
 }
-# Use this addin by running shiny_emoji() from the RStudio Addins menu.
 }

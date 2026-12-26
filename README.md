@@ -4,11 +4,17 @@ The **Rmoji** package makes it easy to insert emojis 😎 into your R scripts, R
 
 # 🚀 Installation
 
+To install the released version from CRAN:
+
+``` r
+install.packages("Rmoji")
+```
+
 To install the development version from your local folder or GitHub:
 
 ``` r
 
-# From local (path in your computer after downloading the devlopment version)
+# From local (path in your computer after downloading the development version)
 
  devtools::install("path/to/Rmoji") 
 
@@ -19,19 +25,17 @@ To install the development version from your local folder or GitHub:
 
 # ✨ Features
 
-`` 🔹`insert_emoji()` – Inserts emojis with name-based auto completion. ``
+| Function | What it does |
+|----------------------------|--------------------------------------------|
+| `inline_emoji("fire")` | Returns an emoji as text, for inline R code, plot titles, `paste()` and shiny apps |
+| `insert_emoji("fire")` | Inserts an emoji at the cursor. Without a name, `insert_emoji()` opens the drop-down |
+| `shiny_emoji()` | Opens a searchable drop-down and inserts your choice at the cursor |
+| `git_emoji("bug")` | Gets one or more emojis for Git commit messages |
+| `emoji_list()` | Prints all emoji names with their emojis |
 
-`` 🔹`insert_emoji_subset` - To subset the the first/last n, number of emojies. ``
+The dataset `emoji_dict` holds all names and emojis. The RStudio Addins menu has one entry, `Insert Emoji`, which opens the drop-down.
 
-`` 🔹`insert_emoji_addin()` – A GUI addin to select and insert emojis. ``
-
-`` 🔹`emoji_shortcut()` – Add to RStudio keyboard shortcuts. ``
-
-`` 🔹`git_emoji()` – Easily add emojis to your Git commit messages. ``
-
-`` 🔹`emoji_list()` – View the full emoji dictionary. ``
-
-`` 🔹`shiny_emoji ()` - shiny addin with drop down option ``
+Names are not case-sensitive. If you mistype one, the error suggests similar names.
 
 # 🔧 Example Usage
 
@@ -45,7 +49,7 @@ insert_emoji("cake")
 git_emoji("gift")
 🎁
 
-emoji_list() # show all emojies
+emoji_list() # show all emojis
 
 check           ✅
 cross           ❌
@@ -56,19 +60,27 @@ stop            🛑
 ...
 ```
 
-# ⌨️ Keyboard short
+# ✍️ Inline R code
 
-The main advantage of this package is to visually insert the emoji using the keyboard shortcut. To custom create a short cut, go to your `Rstudio-->Tools-->Modify keyboard shortcuts`, then search for `Emoji shortcut addin` and hit the short cut you want to assign in your keyboard. Mine is `Cmd + E`. Assign yours as you feel comfortable. Once the keyboard shortcut is assigned, a popup screen for input will be displayed on each encounter, and the Emoji name can be provided in the query. On clicking enter in your keyboard, it will insert the Emoji, without any code in the cursor line.
+Use `inline_emoji()` in the middle of a sentence in R Markdown or Quarto:
 
-![](inst/images/keyboard_shortcut_example.png)
+``` md
+This analysis is on fire `r Rmoji::inline_emoji("fire")`
+```
 
-✅ this is quick cause you don’t have a shiny popup, and it inserts on a click.
+A single name can also be written without quotes, as in `inline_emoji(fire)`. Names with spaces need quotes, as in `inline_emoji("South Korea")`. If you mistype a name, the error suggests similar ones.
 
-❌ The backlash is you you have to remember the name of the emoji. However you can also print all the emojis and names in the console using the `emoji_list()` function and you can check the name.
+Windows has no pictures for country flags, so RStudio, Word, Chrome and Edge show letters there, such as KR for South Korea. The flag itself is correct and shows on other systems. The drop-down shows real flags everywhere.
 
-# 💻 Shiny addin and Keyboard Shortcut with Dropdown 🎉
+In Quarto, inline R code only runs if the document has an R code chunk or `engine: knitr` in its header.
 
-Since we have thousands of of emojis and sometime hard to remember them by name, there is a shiny option with drop-down to select the proper emoji. It is available in the addins as `shiny emoji` and it can also be assigned to any keyboard shortcut. in R studio go to `Tools`—\>`modify keyboard shortcuts` —\>`shiny emoji` then hit the short cut you wanted in your keyboard. mine is `Shift + E`. This will pop up a shiny up with options to search and select form the drop down.
+# ⌨️ Drop-down and keyboard shortcut 🎉
+
+With about 800 emojis, the names can be hard to remember. In RStudio, choose `Insert Emoji` from the Addins menu to open a searchable drop-down. Start typing a name, press Enter to pick a suggestion, and press Enter again to insert the emoji at the cursor.
+
+To open it with a keyboard shortcut, go to `Tools` > `Modify Keyboard Shortcuts`, search for `Insert Emoji` and press the keys you want. Mine is `Cmd + E`.
+
+You can also print all the names in the console with `emoji_list()`.
 
 ![](inst/images/shiny_example.png)
 
@@ -81,9 +93,9 @@ system("git status") # to check the git status
 
 system("git add {file}")  # Replace with your file name
 
-system("git add -a") # To push all changes at once, less recommende
+system("git add -A") # To add all changes at once, less recommended
 
-bug_emoji <- git_emoji("bug") # create the emojy you wanted to push
+bug_emoji <- git_emoji("bug") # the emoji you want in the message
 
 commit_message <- paste("Fixed the issue with user authentication", bug_emoji)
 
@@ -114,6 +126,6 @@ This package is developed by **Berhe Etsay Tesfay** with the inspiration of the 
 
 # 📂Citation
 
-To cite the {Rmoji} package in publications, use: Tesfay, BE. (2025). {Rmoji}: A package for inserting emojis in RStudio. R package version 0.1.0. Available at: <https://github.com/3p1d3m/Rmoji>
+To cite the {Rmoji} package in publications, use: Tesfay, BE. (2025). {Rmoji}: A package for inserting emojis in RStudio. R package version 0.2.0. Available at: <https://github.com/3p1d3m/Rmoji>
 
 🥲 can I be cited though❓ I ’m an emoji 😄
