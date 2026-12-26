@@ -1,8 +1,8 @@
-#'  Print list of All Available Emoji names and actual emojis in the console
+#' Print all available emojis
 #'
-#' Prints all emoji names with their corresponding emoji symbols from the master list.
+#' Prints every emoji name with its emoji in the console.
 #'
-#' @return prints the name of the emoji and the emoji image in the console
+#' @return No return value, called to print the list.
 #' @export
 #'
 #' @examples
