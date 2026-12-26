@@ -14,6 +14,7 @@
 - New function `inline_emoji()` returns an emoji as text, for inline R code in R Markdown and Quarto, such as `` `r Rmoji::inline_emoji("poop")` ``.
 - `insert_emoji()` now also works in inline code when a document is rendered, and opens the drop-down when no name is given.
 - `git_emoji()`, `inline_emoji()` and `insert_emoji()` suggest similar names when a name is not found.
+- Symbols such as `"warning"`, `"sun"` and `"red_heart"` now include the variation selector U+FE0F, so they appear as colored emojis.
 
 # Rmoji 0.1.0
 
